@@ -1,180 +1,97 @@
-\# LangGraph Workflow Fundamentals
+# LangGraph Workflow Fundamentals
 
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-Workflow-1C3C3C)
+![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 
+Practical implementations of stateful workflow orchestration using Python and LangGraph.
 
-Hands-on implementations of stateful workflow orchestration and graph-based execution using Python and LangGraph.
+## Features
 
+- Graph-based workflow orchestration
+- Shared state management
+- Node registration and directed edges
+- TypedDict state schemas
+- Graph compilation and execution
+- Interactive visualization using LangGraph Studio
 
-
-\## Project Overview
-
-
-
-This repository explores the fundamental components of LangGraph, focusing on shared state, node execution, workflow transitions, and graph visualization.
-
-
-
-The objective is to build a practical foundation for developing stateful AI agent workflows.
-
-
-
-\## Repository Structure
-
-
-
-| File | Purpose |
-
-|---|---|
-
-| `hello\_agent\_1.py` | Sequential workflow implementation |
-
-| `state.ipynb` | Exploration of state schemas and TypedDict |
-
-| `langgraph.json` | LangGraph development server configuration |
-
-| `pyproject.toml` | Project dependencies |
-
-| `uv.lock` | Reproducible dependency management |
-
-
-
-\## Workflow Architecture
-
-
+## Workflow Architecture
 
 ```mermaid
-
 flowchart TD
-
-&#x20;   START --> add
-
-&#x20;   add --> sub
-
-&#x20;   sub --> mul
-
-&#x20;   mul --> END
-
+    START --> add
+    add --> sub
+    sub --> mul
+    mul --> END
 ```
 
+Each node performs an operation and updates the shared workflow state.
 
+## Repository Structure
 
-The workflow demonstrates how multiple nodes operate on a shared state and execute in a predefined sequence.
+| File | Description |
+| --- | --- |
+| `hello_agent_1.py` | Sequential graph implementation |
+| `state.ipynb` | State management experiments |
+| `langgraph.json` | Development server configuration |
+| `pyproject.toml` | Project dependencies |
+| `uv.lock` | Dependency lock file |
 
+## Getting Started
 
-
-\## Implemented Concepts
-
-
-
-\- StateGraph initialization
-
-\- Node definition and registration
-
-\- Directed edges and execution flow
-
-\- Shared state management
-
-\- TypedDict schemas
-
-\- Graph compilation
-
-\- Workflow execution and visualization
-
-
-
-\## Technology Stack
-
-
-
-\- Python 3.13
-
-\- LangGraph
-
-\- LangGraph Studio
-
-\- Jupyter Notebook
-
-\- uv
-
-\- Visual Studio Code
-
-
-
-\## Getting Started
-
-
-
-Install project dependencies:
-
-
+Install dependencies:
 
 ```bash
-
 uv sync
-
 ```
 
-
-
-Launch the LangGraph development server:
-
-
+Launch the development server:
 
 ```bash
-
 uv run langgraph dev
-
 ```
 
+Open the Studio URL displayed in the terminal.
 
+## Execution Example
 
-Open the Studio URL displayed in the terminal to visualize and execute the workflow.
+Input:
 
+```json
+{
+  "a": 5,
+  "b": 3,
+  "sum": null,
+  "product": null,
+  "diff": null
+}
+```
 
+Output:
 
-\## Execution Example
+```json
+{
+  "a": 5,
+  "b": 3,
+  "sum": 8,
+  "product": 15,
+  "diff": 2
+}
+```
 
+This workflow uses deterministic Python functions and does not require an LLM API key.
 
+## Development Progress
 
-For input values `a = 5` and `b = 3`, the workflow produces:
+- [x] Sequential workflows
+- [x] Nodes and edges
+- [x] Graph compilation
+- [x] LangGraph Studio
+- [x] TypedDict fundamentals
+- [ ] Optional state fields
+- [ ] Dataclass state
+- [ ] Pydantic state validation
 
+## About
 
-
-| Operation | Result |
-
-|---|---|
-
-| Addition | 8 |
-
-| Subtraction | 2 |
-
-| Multiplication | 15 |
-
-
-
-The initial workflow uses deterministic Python functions and does not require an LLM or API credentials.
-
-
-
-\## Project Status
-
-
-
-This repository is an ongoing technical learning project.
-
-
-
-Current implementations focus on sequential graph execution and TypedDict-based state management. Dataclasses, Pydantic validation, and more advanced workflow patterns are planned as the coursework progresses.
-
-
-
-\## Acknowledgements
-
-
-
-The implementations are based on guided coursework from the \[GenAI Development Agentic AI repository].
-
-
-
-This repository documents my hands-on implementation, experimentation, and technical understanding of LangGraph fundamentals.
-
+An ongoing hands-on learning project focused on developing practical skills in AI agent development and stateful workflow orchestration.
